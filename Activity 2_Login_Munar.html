@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    <h2>Login</h2>
+
+    <form id="loginForm">
+        <label for="username">Username</label><br>
+        <input type="text" id="username" required><br><br>
+
+        <label for="password">Password</label><br>
+        <input type="password" id="password" required><br><br>
+
+        <button type="submit" id="loginButton">Login</button>
+    </form>
+
+    <p id="message"></p>
+    <p id="attempts">Attempts left: 3</p>
+
+    <script>
+        const validUsername = "admin";
+        const validPassword = "Robert#213";
+
+        const maxAttempts = 3;
+        let failedAttempts = 0;
+
+        const loginForm = document.getElementById("loginForm");
+        const loginButton = document.getElementById("loginButton");
+        const message = document.getElementById("message");
+        const attempts = document.getElementById("attempts");
+
+        loginForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (failedAttempts >= maxAttempts) {
+                return;
+            }
+
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            if (username === validUsername && password === validPassword) {
+                message.textContent = "Login successful";
+            } else {
+                failedAttempts++;
+                message.textContent = "Invalid credential";
+                attempts.textContent = "Attempts left: " + (maxAttempts - failedAttempts);
+
+                if (failedAttempts >= maxAttempts) {
+                    loginButton.disabled = true;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
